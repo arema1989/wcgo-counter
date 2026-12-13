@@ -16,6 +16,7 @@ func TestRun(t *testing.T) {
 	}{
 		{name: "prints top words from stdin", args: []string{"--top", "2"}, input: "a a b c", wantCode: 0, wantOutput: "1. a"},
 		{name: "json output", args: []string{"--json", "--top", "1"}, input: "x x y", wantCode: 0, wantOutput: "\"word\": \"x\""},
+		{name: "min length filters short words", args: []string{"--min-len", "3"}, input: "ab abc abcd", wantCode: 0, wantOutput: "abcd"},
 		{name: "rejects zero top", args: []string{"--top", "0"}, input: "a", wantCode: 2},
 		{name: "rejects two files", args: []string{"a.txt", "b.txt"}, input: "", wantCode: 2},
 		{name: "missing file", args: []string{"testdata/absent.txt"}, input: "", wantCode: 1},
