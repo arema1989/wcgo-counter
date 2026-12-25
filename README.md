@@ -57,6 +57,12 @@ Equal counts are ordered alphabetically, so the table is stable across runs.
 | `1` | The input file could not be read. |
 | `2` | A flag or argument was rejected. |
 
+## Known limits
+
+The whole input is read into memory before counting, so very large files are
+bounded by available RAM. An apostrophe counts as a word character, which
+keeps contractions such as `don't` together.
+
 ## Development and tests
 
 The tests are table-driven and rely on the `testing` package only:
